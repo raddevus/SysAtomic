@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SysAtomic.Tests/SysAtomic.Tests.csproj" />
+  <Project Path="SysAtomic/SysAtomic.csproj" />
+</Solution>
