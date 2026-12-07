@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using System;
 using System.Collections.ObjectModel;
 
 using NewLibre;
@@ -13,6 +14,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
     }
+     protected override void OnOpened(EventArgs e){
+       base.OnOpened(e);
+       var vm = (MainWindowViewModel)DataContext;
+     }
 }
 
     public class MainWindowViewModel {
