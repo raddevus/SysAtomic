@@ -2,8 +2,12 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:SysAtomic"
+
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="SysAtomic.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+
         Title="SysAtomic">
         
         <Grid RowDefinitions="Auto,*"
@@ -14,6 +18,7 @@
             VerticalAlignment="Stretch"
 
             ScrollViewer.AllowAutoHide="False" 
+            ItemsSource="{Binding AllProcInfo}"
            >
             <ListBoxItem>Apple</ListBoxItem>
         <ListBoxItem>Banana</ListBoxItem>

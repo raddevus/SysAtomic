@@ -8,10 +8,13 @@ namespace SysAtomic;
 public partial class MainWindow : Window
 {
     //List<ProcInfo> allProcNames;
-    ObservableCollection<ProcInfo> AllProcInfo{get;}  = new();
 
     public MainWindow()
     {
         InitializeComponent();
     }
 }
+
+    public class MainWindowViewModel {
+       ObservableCollection<ProcInfo> AllProcInfo{get;}  = new();
+    }
