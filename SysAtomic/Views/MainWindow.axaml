@@ -9,10 +9,17 @@
         x:DataType="vm:MainWindowViewModel"
 
         Title="SysAtomic">
-        
+            <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
         <Grid RowDefinitions="Auto,*"
       ColumnDefinitions="*,*">
+      <TextBlock Text="{Binding AllProcInfo.Count}" Grid.Row="1" Grid.Column="0"/>
          <ListBox Grid.Row="0" Grid.Column="0"
+         x:Name="ProcList"
               MaxHeight="300" 
               MinHeight="300"
             VerticalAlignment="Stretch"
@@ -20,11 +27,6 @@
             ScrollViewer.AllowAutoHide="False" 
             ItemsSource="{Binding AllProcInfo}"
            >
-            <ListBoxItem>Apple</ListBoxItem>
-        <ListBoxItem>Banana</ListBoxItem>
-        <ListBoxItem>Cherry</ListBoxItem>
-        <ListBoxItem>Date</ListBoxItem>
-        <ListBoxItem>Elderberry</ListBoxItem>
            </ListBox>
          </Grid>
 </Window>
