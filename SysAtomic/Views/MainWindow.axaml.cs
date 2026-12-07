@@ -23,8 +23,9 @@ public partial class MainWindow : Window
      }
    private async void SelectedProcChanged(object? sender, RoutedEventArgs e){
       Console.WriteLine($"{sender}  {(e as SelectionChangedEventArgs)}");
-      var lb = sender as ListBox;  
-      Console.WriteLine($"{(lb.SelectedItem as ProcInfo).Filename}");
+      var lb = sender as ListBox; 
+      var procInfo = (lb.SelectedItem as ProcInfo);
+      Console.WriteLine($"id {procInfo.ProcId} : {procInfo.Filename}");
    }
      protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {
