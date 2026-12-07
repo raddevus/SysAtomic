@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-     <Reference Include="NlSysInfo">
+     <Reference Include="NlSysInfo" Version="1.0.3.0">
       <HintPath>.\external\NlSysInfo.dll</HintPath>
     </Reference>
     <PackageReference Include="Avalonia" Version="12.2.1" />
