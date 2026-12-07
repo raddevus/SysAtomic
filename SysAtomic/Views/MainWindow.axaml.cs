@@ -26,6 +26,8 @@ public partial class MainWindow : Window
       var lb = sender as ListBox; 
       var procInfo = (lb.SelectedItem as ProcInfo);
       Console.WriteLine($"id {procInfo.ProcId} : {procInfo.Filename}");
+      FilenameTB.Text = $"{procInfo.Filename}";
+      ProcIdTB.Text = $"{procInfo.ProcId}";
    }
      protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {

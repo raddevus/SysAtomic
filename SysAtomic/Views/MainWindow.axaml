@@ -15,10 +15,10 @@
         <vm:MainWindowViewModel/>
     </Design.DataContext>
 
-        <Grid RowDefinitions="Auto,*"
+        <Grid RowDefinitions="Auto,Auto,*"
       ColumnDefinitions="*,*">
-      <TextBlock Text="{Binding AllProcInfo.Count}" Grid.Row="1" Grid.Column="0"/>
-         <ListBox Grid.Row="0" Grid.Column="0"
+      <TextBlock Text="{Binding AllProcInfo.Count}" Grid.Row="0" Grid.Column="0"/>
+         <ListBox Grid.Row="1" Grid.Column="0"
          x:Name="ProcList"
          SelectionChanged="SelectedProcChanged"
               MaxHeight="300" 
@@ -29,5 +29,8 @@
             ItemsSource="{Binding AllProcInfo}"
            >
            </ListBox>
+           <TextBlock x:Name="ProcIdTB" Grid.Row="0" Grid.Column="1" />
+           <TextBlock x:Name="FilenameTB" Grid.Row="1" Grid.Column="1" />
+           <TextBlock x:Name="CreatedTB" Grid.Row="2" Grid.Column="1" />
          </Grid>
 </Window>
