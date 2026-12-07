@@ -3,6 +3,8 @@ using System;
 using System.Linq;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using Avalonia.Interactivity;     // For RountedEventArgs 
+
 
 using NewLibre;
 
@@ -19,7 +21,11 @@ public partial class MainWindow : Window
      protected override void OnOpened(EventArgs e){
        base.OnOpened(e);
      }
-
+   private async void SelectedProcChanged(object? sender, RoutedEventArgs e){
+      Console.WriteLine($"{sender}  {(e as SelectionChangedEventArgs)}");
+      var lb = sender as ListBox;  
+      Console.WriteLine($"{(lb.SelectedItem as ProcInfo).Filename}");
+   }
      protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {
        base.OnLoaded(e);

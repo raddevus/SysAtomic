@@ -20,6 +20,7 @@
       <TextBlock Text="{Binding AllProcInfo.Count}" Grid.Row="1" Grid.Column="0"/>
          <ListBox Grid.Row="0" Grid.Column="0"
          x:Name="ProcList"
+         SelectionChanged="SelectedProcChanged"
               MaxHeight="300" 
               MinHeight="300"
             VerticalAlignment="Stretch"
