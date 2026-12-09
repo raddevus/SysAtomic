@@ -12,15 +12,34 @@ namespace SysAtomic;
 
 public partial class MainWindow : Window
 {
-//    MainWindowViewModel DataContext;
-    public MainWindow()
+  private int _newTabCounter = 1;
+
+  public MainWindow()
     {
         InitializeComponent();
         DataContext = new MainWindowViewModel();
     }
+    
      protected override void OnOpened(EventArgs e){
        base.OnOpened(e);
      }
+
+    private async void AddTab_Click(object? sender, RoutedEventArgs e){
+      var newTab = new TabItem
+      {
+          Header = $"Tab {_newTabCounter++}",
+          Content = new Avalonia.Controls.TextBlock
+          {
+              Text = "New tab content",
+              Margin = new Avalonia.Thickness(12)
+          }
+      };
+
+      MainTabControl.Items.Add(newTab);
+      MainTabControl.SelectedItem = newTab;
+
+    }
+
    private async void SelectedProcChanged(object? sender, RoutedEventArgs e){
       Console.WriteLine($"{sender}  {(e as SelectionChangedEventArgs)}");
       var lb = sender as ListBox; 
