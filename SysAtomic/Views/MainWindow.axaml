@@ -69,21 +69,24 @@
                             <!-- Content Rows -->
                             <StackPanel Grid.Row="1">
                                 
-                                <!-- Name -->
+                                <!-- NAME -->
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
-                                      <TextBlock Text="ProcId: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Text="Another" FontSize="14"  Name="ProcIdTB">
+                                      <TextBlock Text="Name: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Text="Another" FontSize="14"  Name="NameTB" Foreground="#1A1A1A">
 
                                     </TextBlock>
                                     </StackPanel>
                                 </Border>
-
+                                
                                 <!-- PID -->
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
-                                    <TextBlock FontSize="14" VerticalAlignment="Center">
-                                        <Run Text="PID: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <StackPanel Orientation="Horizontal">
+                                      <TextBlock Text="PID: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Text="Another" FontSize="14"  Name="ProcIdTB" Foreground="#1A1A1A">
+
                                     </TextBlock>
+                                    </StackPanel>
                                 </Border>
 
                                 <!-- Exe File -->

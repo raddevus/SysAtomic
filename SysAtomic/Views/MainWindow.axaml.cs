@@ -47,6 +47,7 @@ public partial class MainWindow : Window
       Console.WriteLine($"id {procInfo.ProcId} : {procInfo.Filename}");
       FilenameTB.Text = $"{procInfo.Filename}";
       ProcIdTB.Text = $"{procInfo.ProcId}";
+      NameTB.Text = $"{procInfo.Name}";
    }
      protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {
