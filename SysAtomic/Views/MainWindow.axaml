@@ -1,13 +1,12 @@
+
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:SysAtomic"
-
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="500"
         x:Class="SysAtomic.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-
         Title="SysAtomic">
 
     <Design.DataContext>
@@ -25,26 +24,120 @@
         </Border>
 
         <TabControl x:Name="MainTabControl" TabStripPlacement="Left">
-            <!-- Main tab containing your existing process UI unchanged -->
+            <!-- Main tab containing your process UI and the Process Details card -->
             <TabItem Header="Processes">
                 <Grid RowDefinitions="Auto,Auto,*"
-                      ColumnDefinitions="*,*">
-                    <TextBlock Text="{Binding AllProcInfo.Count}" Grid.Row="0" Grid.Column="0" />
-                    <ListBox Grid.Row="1" Grid.Column="0"
+                      ColumnDefinitions="*,*"
+                      Margin="12">
+                    
+                    <!-- Left Column: Process List & Count -->
+                    <TextBlock Text="{Binding AllProcInfo.Count, StringFormat='Processes Count: {0}'}" 
+                               Grid.Row="0" Grid.Column="0" 
+                               FontWeight="SemiBold" 
+                               Margin="0,0,0,6"/>
+                    
+                    <ListBox Grid.Row="1" Grid.RowSpan="2" Grid.Column="0"
                              x:Name="ProcList"
                              SelectionChanged="SelectedProcChanged"
-                             MaxHeight="300"
-                             MinHeight="300"
                              VerticalAlignment="Stretch"
                              ScrollViewer.AllowAutoHide="False"
                              ItemsSource="{Binding AllProcInfo}" />
-                    <TextBlock x:Name="ProcIdTB" Grid.Row="0" Grid.Column="1" />
-                    <TextBlock x:Name="FilenameTB" Grid.Row="1" Grid.Column="1" />
-                    <TextBlock x:Name="CreatedTB" Grid.Row="2" Grid.Column="1" />
+
+                    <!-- Right Column: Process Details Card -->
+                    <Border Grid.Row="0" Grid.RowSpan="3" Grid.Column="1"
+                            Margin="16,0,0,0"
+                            BorderBrush="#D0D0D0" 
+                            BorderThickness="1" 
+                            CornerRadius="8" 
+                            Background="White" 
+                            ClipToBounds="True"
+                            VerticalAlignment="Top"
+                            BoxShadow="0 1 3 0 #15000000">
+                        <Grid RowDefinitions="Auto, *">
+                            
+                            <!-- Header -->
+                            <Border Grid.Row="0" 
+                                    Background="#0066FF" 
+                                    Padding="14, 12">
+                                <TextBlock Text="Process Details" 
+                                           Foreground="White" 
+                                           FontSize="15" 
+                                           FontWeight="Bold" 
+                                           VerticalAlignment="Center"/>
+                            </Border>
+
+                            <!-- Content Rows -->
+                            <StackPanel Grid.Row="1">
+                                
+                                <!-- Name -->
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+                                    <StackPanel Orientation="Horizontal">
+                                      <TextBlock Text="ProcId: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Text="Another" FontSize="14"  Name="ProcIdTB">
+
+                                    </TextBlock>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- PID -->
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+                                    <TextBlock FontSize="14" VerticalAlignment="Center">
+                                        <Run Text="PID: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    </TextBlock>
+                                </Border>
+
+                                <!-- Exe File -->
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+
+                                    <StackPanel Orientation="Horizontal">
+                                      <TextBlock Text="FileName: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Text="Yanker" Foreground="#1A1A1A" Name="FilenameTB" FontSize="14" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Exe File Date -->
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+                                    <TextBlock FontSize="14" VerticalAlignment="Center">
+                                        <Run Text="Exe File Date: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    </TextBlock>
+                                </Border>
+
+                                <!-- Exe File Size -->
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+                                    <TextBlock FontSize="14" VerticalAlignment="Center">
+                                        <Run Text="Exe File Size: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    </TextBlock>
+                                </Border>
+
+                                <!-- RAM -->
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+                                    <TextBlock FontSize="14" VerticalAlignment="Center">
+                                        <Run Text="RAM: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    </TextBlock>
+                                </Border>
+
+                                <!-- SHA256 (exe file) -->
+                                <Border Padding="14, 12">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="SHA256 (exe file):" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="14" 
+                                                   Foreground="#1A1A1A"/>
+                                        <TextBlock Text="" 
+                                                   FontSize="14" 
+                                                   Foreground="#333333" 
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                                
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    
                 </Grid>
             </TabItem>
 
-            <!-- Example second static tab; you can also append TabItems in code-behind -->
+            <!-- Example second static tab -->
             <TabItem Header="Notes">
                 <TextBox AcceptsReturn="True"
                          TextWrapping="Wrap"
