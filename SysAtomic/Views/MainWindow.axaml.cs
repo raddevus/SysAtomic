@@ -51,12 +51,12 @@ public partial class MainWindow : Window
       ProcIdTB.Text = $"{procInfo.ProcId}";
       NameTB.Text = $"{procInfo.Name}";
       FiledateTB.Text = $"{procInfo.FileDate}";
-      WorkingSetTB.Text = $"{procInfo.GetWorkingSet():N0}";
+      WorkingSetTB.Text = $"{procInfo?.GetWorkingSet():N0}";
       FileHashTB.Text = $"{procInfo.GenSha256Hash()}";
-      FilesizeTB.Text = $"{new System.IO.FileInfo(procInfo.Filename).Length:N0}";
+      FilesizeTB.Text = $"{procInfo.Filename ?? "" : new System.IO.FileInfo(procInfo.Filename).Length:N0}";
       }
       catch(Exception ex){
-        Console.WriteLine(ex.Message);
+        Console.WriteLine($"Exception occurred: {ex.Message} {ex.StackTrace}");
       }
 
    }
