@@ -48,6 +48,7 @@ public partial class MainWindow : Window
       FilenameTB.Text = $"{procInfo.Filename}";
       ProcIdTB.Text = $"{procInfo.ProcId}";
       NameTB.Text = $"{procInfo.Name}";
+      FiledateTB.Text = $"{procInfo.FileDate}";
    }
      protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {
