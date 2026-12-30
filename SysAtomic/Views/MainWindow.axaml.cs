@@ -41,14 +41,33 @@ public partial class MainWindow : Window
     }
 
    private async void SelectedProcChanged(object? sender, RoutedEventArgs e){
+     InitAllTextBoxes();
       Console.WriteLine($"{sender}  {(e as SelectionChangedEventArgs)}");
       var lb = sender as ListBox; 
       var procInfo = (lb.SelectedItem as ProcInfo);
+      try{
       Console.WriteLine($"id {procInfo.ProcId} : {procInfo.Filename}");
       FilenameTB.Text = $"{procInfo.Filename}";
       ProcIdTB.Text = $"{procInfo.ProcId}";
       NameTB.Text = $"{procInfo.Name}";
       FiledateTB.Text = $"{procInfo.FileDate}";
+      WorkingSetTB.Text = $"{procInfo.GetWorkingSet()}";
+      FileHashTB.Text = $"{procInfo.GenSha256Hash()}";
+      FilesizeTB.Text = $"{new System.IO.FileInfo(procInfo.Filename).Length}";
+      }
+      catch(Exception ex){
+        Console.WriteLine(ex.Message);
+      }
+
+   }
+   private void InitAllTextBoxes(){
+      FilenameTB.Text = string.Empty;
+      ProcIdTB.Text = string.Empty;
+      NameTB.Text = string.Empty;
+      FiledateTB.Text = string.Empty;
+      WorkingSetTB.Text = string.Empty;
+      FileHashTB.Text = string.Empty;
+      FilesizeTB.Text = string.Empty;
    }
      protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {

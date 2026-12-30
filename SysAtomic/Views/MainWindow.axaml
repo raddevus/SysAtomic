@@ -93,7 +93,8 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="EXE File: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Foreground="#1A1A1A" Name="FilenameTB" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Foreground="#1A1A1A" Name="FilenameTB" FontSize="14" 
+                                    TextWrapping="Wrap" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
 
@@ -107,32 +108,28 @@
 
                                 <!-- Exe File Size -->
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
-                                    <TextBlock FontSize="14" VerticalAlignment="Center">
-                                        <Run Text="Exe File Size: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    </TextBlock>
+                                    <StackPanel Orientation="Horizontal">
+                                      <TextBlock Text="EXE File Size: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Foreground="#1A1A1A" Name="FilesizeTB" FontSize="14" VerticalAlignment="Center" />
+                                    </StackPanel>
                                 </Border>
 
                                 <!-- RAM -->
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
-                                    <TextBlock FontSize="14" VerticalAlignment="Center">
-                                        <Run Text="RAM: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    </TextBlock>
+                                    <StackPanel Orientation="Horizontal">
+                                      <TextBlock Text="RAM: " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Foreground="#1A1A1A" Name="WorkingSetTB" FontSize="14" VerticalAlignment="Center" />
+                                    </StackPanel>
                                 </Border>
 
                                 <!-- SHA256 (exe file) -->
-                                <Border Padding="14, 12">
-                                    <StackPanel Spacing="4">
-                                        <TextBlock Text="SHA256 (exe file):" 
-                                                   FontWeight="Bold" 
-                                                   FontSize="14" 
-                                                   Foreground="#1A1A1A"/>
-                                        <TextBlock Text="" 
-                                                   FontSize="14" 
-                                                   Foreground="#333333" 
-                                                   TextWrapping="Wrap"/>
+                                <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
+                                    <StackPanel Orientation="Horizontal">
+                                      <TextBlock Text="SHA256 (Exe File): " FontWeight="Bold" Foreground="#1A1A1A"/>
+                                    <TextBlock Foreground="#1A1A1A" Name="FileHashTB" FontSize="14" 
+                                    TextWrapping="Wrap" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
-                                
                             </StackPanel>
                         </Grid>
                     </Border>
