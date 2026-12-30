@@ -53,7 +53,7 @@ public partial class MainWindow : Window
       FiledateTB.Text = $"{procInfo.FileDate}";
       WorkingSetTB.Text = $"{procInfo?.GetWorkingSet():N0}";
       FileHashTB.Text = $"{procInfo.GenSha256Hash()}";
-      FilesizeTB.Text = $"{procInfo.Filename ?? "" : new System.IO.FileInfo(procInfo.Filename).Length:N0}";
+      FilesizeTB.Text = $"{(String.IsNullOrEmpty(procInfo.Filename) ? string.Empty : new System.IO.FileInfo(procInfo.Filename).Length.ToString("N0"))}";
       }
       catch(Exception ex){
         Console.WriteLine($"Exception occurred: {ex.Message} {ex.StackTrace}");

@@ -73,9 +73,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="Name: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock FontSize="14"  Name="NameTB" Foreground="#1A1A1A">
-
-                                    </TextBlock>
+                                    <SelectableTextBlock FontSize="14"  Name="NameTB" Foreground="#1A1A1A"/>
                                     </StackPanel>
                                 </Border>
                                 
@@ -83,9 +81,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="PID: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock FontSize="14"  Name="ProcIdTB" Foreground="#1A1A1A">
-
-                                    </TextBlock>
+                                    <SelectableTextBlock FontSize="14"  Name="ProcIdTB" Foreground="#1A1A1A"/>
                                     </StackPanel>
                                 </Border>
 
@@ -93,7 +89,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="EXE File: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Foreground="#1A1A1A" Name="FilenameTB" FontSize="14" 
+                                    <SelectableTextBlock Foreground="#1A1A1A" Name="FilenameTB" FontSize="14" 
                                     TextWrapping="Wrap" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
@@ -102,7 +98,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="EXE File Date: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Foreground="#1A1A1A" Name="FiledateTB" FontSize="14" VerticalAlignment="Center" />
+                                    <SelectableTextBlock Foreground="#1A1A1A" Name="FiledateTB" FontSize="14" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
 
@@ -110,7 +106,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="EXE File Size: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Foreground="#1A1A1A" Name="FilesizeTB" FontSize="14" VerticalAlignment="Center" />
+                                    <SelectableTextBlock Foreground="#1A1A1A" Name="FilesizeTB" FontSize="14" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
 
@@ -118,7 +114,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="RAM: " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Foreground="#1A1A1A" Name="WorkingSetTB" FontSize="14" VerticalAlignment="Center" />
+                                    <SelectableTextBlock Foreground="#1A1A1A" Name="WorkingSetTB" FontSize="14" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
 
@@ -126,7 +122,7 @@
                                 <Border BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14, 10">
                                     <StackPanel Orientation="Horizontal">
                                       <TextBlock Text="SHA256 (Exe File): " FontWeight="Bold" Foreground="#1A1A1A"/>
-                                    <TextBlock Foreground="#1A1A1A" Name="FileHashTB" FontSize="14" 
+                                    <SelectableTextBlock Foreground="#1A1A1A" Name="FileHashTB" FontSize="14" 
                                     TextWrapping="Wrap" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Border>
