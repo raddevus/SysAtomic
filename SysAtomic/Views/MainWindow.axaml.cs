@@ -60,6 +60,7 @@ public partial class MainWindow : Window
       }
 
    }
+
    private void InitAllTextBoxes(){
       FilenameTB.Text = string.Empty;
       ProcIdTB.Text = string.Empty;
@@ -69,24 +70,28 @@ public partial class MainWindow : Window
       FileHashTB.Text = string.Empty;
       FilesizeTB.Text = string.Empty;
    }
-     protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
+
+   protected override void OnLoaded(Avalonia.Interactivity.RoutedEventArgs e)
    {
        base.OnLoaded(e);
-Console.WriteLine($"DataContext = {DataContext}");
-Console.WriteLine($"Type = {DataContext?.GetType().FullName}");
+        LoadProcList();
+   }
+
+   private async void LoadProcList(){
+
        var vm = (MainWindowViewModel)DataContext;
 
        vm.AllProcInfo.Clear();
        var si = new SystemInfo();
        var allItems = si.GetAllProcesses();
-       Console.WriteLine($"vm is {vm} : {allItems.Count} {allItems[30].ToString()}");
        vm.AllProcInfo = new ObservableCollection<ProcInfo>(allItems);
-Console.WriteLine($"DataContext type = {DataContext?.GetType()}");
-Console.WriteLine($"Count before = {vm.AllProcInfo.Count}");
+       ProcList.SelectedItem = vm.AllProcInfo[0];
+   }
+
+   private async void ReloadProcs_ButtonClick(object? sender, RoutedEventArgs e){
+      LoadProcList();
    }
 }
-
-
  public class MainWindowViewModel :INotifyPropertyChanged {
     public ObservableCollection<ProcInfo> _allProcInfo  = new();
     public ObservableCollection<ProcInfo> AllProcInfo
