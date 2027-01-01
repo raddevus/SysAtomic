@@ -31,11 +31,22 @@
                       Margin="12">
                     
                     <!-- Left Column: Process List & Count -->
-                    <TextBlock Text="{Binding AllProcInfo.Count, StringFormat='Processes Count: {0}'}" 
-                               Grid.Row="0" Grid.Column="0" 
-                               FontWeight="SemiBold" 
-                               Margin="0,0,0,6"/>
-                    
+
+                   <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Orientation="Horizontal">
+                       <TextBlock Text="{Binding AllProcInfo.Count, StringFormat='Process Count: {0}'}" 
+                                  Grid.Column="0" 
+                                  FontWeight="SemiBold" 
+                                  Margin="0,0,0,6"
+                                  VerticalAlignment="Center"/>
+                        <Button Grid.Column="1" VerticalAlignment="Center" 
+                        Margin="10,0,0,6"
+                        HorizontalAlignment="Right"
+                        >
+                        Reload</Button>
+
+                   </StackPanel> 
+                   </Grid>
                     <ListBox Grid.Row="1" Grid.RowSpan="2" Grid.Column="0"
                              x:Name="ProcList"
                              SelectionChanged="SelectedProcChanged"
